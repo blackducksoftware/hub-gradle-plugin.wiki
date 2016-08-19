@@ -52,6 +52,30 @@ deployHubOutput {
 }
 ```
 
+For any of these properties, you could, of course, also add the values to your gradle.properties file and reference them exactly as you would any other gradle property. If you have a gradle.properties file with the following:
+```
+...
+hubUsername=sysadmin
+superSecurePassword=12345
+...
+```
+
+You would reference it like so:
+```
+deployHubOutput {
+  outputDirectory = "/any/directory/of/your/choosing"
+  hubUrl = "http://localhost:8080"
+	hubUsername = "${hubUsername}"
+	hubPassword = "${superSecurePassword}"
+	hubTimeout = "120"
+	hubProxyHost = ""
+	hubProxyPort = ""
+	hubNoProxyHosts = ""
+	hubProxyUsername = ""
+	hubProxyPassword = ""
+}
+```
+
 You can find all available tasks by running:
 ```
 gradle tasks --all
