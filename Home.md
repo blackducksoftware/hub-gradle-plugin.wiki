@@ -5,7 +5,7 @@ Tasks:
 
 * createHubOutput - generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
 * deployHubOutput - uploads the file to the hub server
-* createFlatDependencyList - generates a file in a deprecated format for your build dependencies
+* createFlatDependencyList - generates a file listing your build dependencies with duplicates removed
 
 ## Configuration
 Add the following repository:
