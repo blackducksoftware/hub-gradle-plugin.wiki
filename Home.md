@@ -5,7 +5,7 @@ Tasks:
 
 * createHubOutput - generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
 * deployHubOutput - uploads the file to the hub server
-* buildInfoCustomTask - generates a file in a deprecated format for your build dependencies
+* createFlatDependencyList - generates a file in a deprecated format for your build dependencies
 
 ## Configuration
 Add the following repository:
@@ -29,7 +29,7 @@ buildscript {
 apply plugin: 'com.blackducksoftware.hub'
 ```
 
-You can specify your own outputDirectory with the following:
+The default outputDirectory will be ${project.buildDir}/reports/blackduck/, but you can specify your own outputDirectory with the following:
 ```
 createHubOutput {
     outputDirectory = "/any/directory/of/your/choosing"
@@ -96,3 +96,7 @@ Or combine them, to create then deploy:
 gradle createHubOutput deployHubOutput
 ```
 
+And to just generate the flat list of dependencies:
+```
+gradle createFlatDependencyList
+```
