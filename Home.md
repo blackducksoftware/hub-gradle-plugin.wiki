@@ -41,14 +41,14 @@ You can specify your Hub configuration (if you created the output in /any/direct
 deployHubOutput {
   outputDirectory = "/any/directory/of/your/choosing"
   hubUrl = "http://localhost:8080"
-	hubUsername = "sysadmin"
-	hubPassword = "blackduck"
-	hubTimeout = "120"
-	hubProxyHost = ""
-	hubProxyPort = ""
-	hubNoProxyHosts = ""
-	hubProxyUsername = ""
-	hubProxyPassword = ""
+  hubUsername = "sysadmin"
+  hubPassword = "blackduck"
+  hubTimeout = "120"
+  hubProxyHost = ""
+  hubProxyPort = ""
+  hubNoProxyHosts = ""
+  hubProxyUsername = ""
+  hubProxyPassword = ""
 }
 ```
 
