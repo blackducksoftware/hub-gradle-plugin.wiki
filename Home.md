@@ -5,7 +5,6 @@ Tasks:
 
 * createHubOutput - generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
 * deployHubOutput - uploads the file to the hub server
-* createFlatDependencyList - generates a file listing your build dependencies with duplicates removed
 
 ## Configuration
 Add the following repository:
@@ -95,6 +94,14 @@ Or combine them, to create then deploy:
 ```
 gradle createHubOutput deployHubOutput
 ```
+
+### Flat dependency list
+
+As an added bonus, if you would like to see a flat deduplicated list of dependencies you can use the following task:
+
+* createFlatDependencyList 
+
+Note:  This is not getting deployed or used by the Hub
 
 And to just generate the flat list of dependencies:
 ```
