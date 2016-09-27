@@ -5,6 +5,7 @@ Tasks:
 
 * createHubOutput - generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
 * deployHubOutput - uploads the file to the hub server
+* deployHubOutputAndCheckPolicies  - Create, then deploy the bdio file and wait for completion, then check the project's policies on the Hub.
 
 ## Configuration
 Add the following repository:
@@ -37,7 +38,6 @@ createHubOutput {
 
 You can specify your Hub configuration (if you created the output in /any/directory/of/your/choosing) as follows:
 ```
-deployHubOutput {
   outputDirectory = "/any/directory/of/your/choosing"
   hubUrl = "http://localhost:8080"
   hubUsername = "sysadmin"
@@ -48,7 +48,9 @@ deployHubOutput {
   hubNoProxyHosts = ""
   hubProxyUsername = ""
   hubProxyPassword = ""
-}
+  // Used for deployHubOutputAndCheckPolicies  
+  hubScanStartedTimeout = 5 * 60 * 1000
+  hubScanFinishedTimeout = 5 * 60 * 1000
 ```
 
 For any of these properties, you could, of course, also add the values to your gradle.properties file and reference them exactly as you would any other gradle property. If you have a gradle.properties file with the following:
@@ -80,19 +82,19 @@ You can find all available tasks by running:
 gradle tasks --all
 ```
 
-You can create the output for the Hub by running:
+You can *just* create the output for the Hub by running:
 ```
 gradle createHubOutput
 ```
 
-You can deploy the output to the Hub by running:
+You can create and deploy the output to the Hub by running:
 ```
 gradle deployHubOutput
 ```
 
-Or combine them, to create then deploy:
+You can create and deploy and check policies by running:
 ```
-gradle createHubOutput deployHubOutput
+gradle deployHubOutputAndCheckPolicies 
 ```
 
 ### Flat dependency list
