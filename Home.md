@@ -23,7 +23,7 @@ buildscript {
         maven { url "http://jcenter.bintray.com" }
     }
     dependencies {
-        classpath group: 'com.blackducksoftware.integration', name: 'hub-gradle-plugin', version: '2.1.0'
+        classpath group: 'com.blackducksoftware.integration', name: 'hub-gradle-plugin', version: 'x.x.x'
     }
 }
 apply plugin: 'com.blackducksoftware.hub'
