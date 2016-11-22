@@ -15,7 +15,7 @@ repositories {
 }
 ```
 
-Add the following to the top of your build.gradle file:
+Add the following to the top of your build.gradle file. See the [releases page](https://github.com/blackducksoftware/hub-gradle-plugin/releases) for the latest release number:
 ```
 buildscript {
     repositories {
