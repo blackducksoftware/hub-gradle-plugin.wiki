@@ -4,8 +4,8 @@ This plugin provides ability to generate a [Black Duck I/O](https://github.com/b
 Tasks:
 
 * createHubOutput - generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
-* deployHubOutput - uploads the file to the hub server
-* deployHubOutputAndCheckPolicies  - Create, then deploy the bdio file and wait for completion, then check the project's policies on the Hub.
+* deployHubOutput - uploads the file to the hub server (v 3.1.0, will wait for BOM to be calculated and then create a report)
+* deployHubOutputAndCheckPolicies  - Create, then deploy the bdio file and wait for completion,(v 3.1.0, will create a report) then check the project's policies on the Hub.
 
 ## Configuration
 Add the following repository:
@@ -52,6 +52,8 @@ You can specify your Hub configuration (if you created the output in /any/direct
   hubScanStartedTimeout = 5 * 60 * 1000
   hubScanFinishedTimeout = 5 * 60 * 1000
 ```
+(v 3.1.0) can toggle the creation of the report, true by default
+  createHubReport = false
 
 For any of these properties, you could, of course, also add the values to your gradle.properties file and reference them exactly as you would any other gradle property. If you have a gradle.properties file with the following:
 ```
