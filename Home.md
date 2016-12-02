@@ -79,6 +79,40 @@ deployHubOutput {
 	hubProxyPassword = ""
 }
 ```
+If you would like define multiple tasks in your build script, then you can configure the properties for the plugin tasks in one section of the build script.  For example if your build script contains the following:
+```
+createHubOutput {
+    hubUrl = 'http://localhost:8080'
+    hubUsername = 'username'
+    hubPassword = 'password'
+}
+
+deployHubOutput {
+    hubUrl = 'http://localhost:8080'
+    hubUsername = 'username'
+    hubPassword = 'password'
+}
+```
+As you can see the properties are duplicated.  This can be error prone and you may want to avoid this.  You can create a closure to contain all of the hub configuration properties.  Then call the configure method on each task as shown below.  
+```
+def hubconfig = {
+    hubUrl = 'http://localhost:8080'
+    hubUsername = 'username'
+    hubPassword = 'password'
+}
+
+createHubOutput {
+    configure hubconfig
+}
+
+deployHubOutput {
+    configure hubconfig
+    
+}
+```
+Please see the gradle documentation for configuring and using gradle.  
+
+Also note that as of version 3.0.0 if you invoke one of the deploy tasks the createHubOutput task will be invoked for automatically in order to generate a new BDIO file.  This also helps in avoiding duplicate configuration, because a user of the plugin will only need to configure a deployHubOutput or deployHubOutputAndCheckPolicies task to invoke the createHubOutput task as well.
 
 You can find all available tasks by running:
 ```
