@@ -3,9 +3,9 @@ This plugin provides the ability to generate a [Black Duck I/O](https://github.c
 
 ### Task Overview
 
-* createHubOutput - Generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
-* deployHubOutput - Create, then deploy the BDIO file and wait for completion.(v 3.1.0, will wait for BOM to be calculated and then create a report)
-* deployHubOutputAndCheckPolicies  - Create, then deploy the BDIO file and wait for completion,(v 3.1.0, will create a report) then check the project's policies on the Hub 
+* **createHubOutput** - Generates the [Black Duck I/O](https://github.com/blackducksoftware/bdio) file
+* **deployHubOutput** - Create, then deploy the BDIO file and wait for completion.(v 3.1.0, will wait for BOM to be calculated and then create a report)
+* **deployHubOutputAndCheckPolicies**  - Create, then deploy the BDIO file and wait for completion,(v 3.1.0, will create a report) then check the project's policies on the Hub 
     * This task will perform the same work as deployHubOutput, but also check policy violations 
     * If both the deployHubOutput and deployHubOutputAndCheckPolicies tasks are configured in the build, then the BDIO file will be deployed twice to the Hub if the tasks are both invoked by the build  
     * This will duplicate effort and increase the build time.  Having both tasks configured should be a benign operation
