@@ -20,7 +20,7 @@ The steps include:
 2. Configure the Plugin Gradle Task
 3. Run the Plugin Gradle Task
 
-## Steps
+### Steps
 1. Configure the Gradle Build Script
 
    Add the following to the top of your build.gradle file. See the [releases page]        (https://github.com/blackducksoftware/hub-gradle-plugin/releases) for the latest release number:
@@ -52,3 +52,64 @@ The steps include:
     ```
     gradle deployHubOutputAndCheckPolicies
     ```
+
+## Existing build.gradle File Contains a buildscript Section
+
+If your build.gradle file contains a buildscript section already, then the steps are similar.  This section will describe the changes in this scenario. 
+
+The revised steps include:
+
+1. Ensure the Correct Repositories are Defined
+2. Ensure the Plugin is Listed as a Dependency
+3. Apply and Configure the Plugin
+4. Run the Plugin
+
+### Steps
+
+1. Ensure the Correct Repositories are Defined
+
+    In your buildscript section of your build.gradle file make sure the repositories section is present and includes the following:
+    
+    ```
+    repositories {
+        mavenCentral()
+        maven { url "http://jcenter.bintray.com" }
+    }
+    ```
+
+2. Ensure the Plugin is Listed as a Dependency
+
+    In your buildscript section of the build.gradle file make sure the dependencies section is present and includes the following:
+
+    ```
+    dependencies {
+            classpath group: 'com.blackducksoftware.integration', name: 'hub-gradle-plugin', version: 'x.x.x'
+    }
+    ```
+
+3. Apply and Configure the Plugin
+
+    Add the following to your build.gradle file after the ```buildscripts``` section:
+
+    ```
+    buildscript {
+        .
+        .
+        .
+    }
+    apply plugin: 'com.blackducksoftware.hub'
+    deployHubOutputAndCheckPolicies {
+        hubUrl = 'http://localhost:8080'
+        hubUsername = 'username'
+        hubPassword = 'password'
+    }
+    ```
+    1. Update the plugin version number from x.x.x to the version to be used.
+    2. Change the properties in the deployHubOutputAndCheckPolicies task to match the hub server and credentials to be used.
+
+4. Run the Plugin
+
+    ```
+    gradle deployHubOutputAndCheckPolicies
+    ```
+    
