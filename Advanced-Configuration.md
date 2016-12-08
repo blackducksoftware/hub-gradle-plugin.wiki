@@ -1,26 +1,57 @@
-## Configuration
-Add the following repository:
-```
-repositories {
-  mavenCentral()
-}
-```
+# This Page is a work in progress
 
-Add the following to the top of your build.gradle file. See the [releases page](https://github.com/blackducksoftware/hub-gradle-plugin/releases) for the latest release number:
-```
-buildscript {
-    repositories {
-        mavenCentral()
-        maven { url "http://jcenter.bintray.com" }
-    }
-    dependencies {
-        classpath group: 'com.blackducksoftware.integration', name: 'hub-gradle-plugin', version: 'x.x.x'
-    }
-}
-apply plugin: 'com.blackducksoftware.hub'
-```
+## Applying Plugin to 'build.gradle' File
+Please see the [Quick Start Guide](https://github.com/blackducksoftware/hub-gradle-plugin/wiki#quick-start-guide) 
 
-The default outputDirectory will be ${project.buildDir}/reports/blackduck/, but you can specify your own outputDirectory with the following:
+## Configuring Tasks
+This section will go over how to configure the plugin 
+### Property Overview
+(to be completed)
+
+#### Hub Connection Properties
+
+  ```
+  hubUrl = "http://localhost:8080"
+  hubUsername = "sysadmin"
+  hubPassword = "blackduck"
+  hubTimeout = "120"
+  ```
+
+#### Proxy Properties
+
+   ```
+   hubProxyHost = ""
+   hubProxyPort = ""
+   hubNoProxyHosts = ""
+   hubProxyUsername = ""
+   hubProxyPassword = ""
+   ```
+#### Risk Report Generation Properties
+(v 3.1.0) can toggle the creation of the report, true by default
+
+  ```
+  createHubReport = false
+  hubScanStartedTimeout = 5 * 60 * 1000
+  hubScanFinishedTimeout = 5 * 60 * 1000
+  ```
+
+#### Check Policy Properties
+  ```
+  hubScanStartedTimeout = 5 * 60 * 1000
+  hubScanFinishedTimeout = 5 * 60 * 1000
+  ```
+
+#### Plugin Output Directory
+
+This directory is the location where the files created by the plugin will be located when the plugin tasks are executed.
+
+##### Files Generated
+* BDIO file to be imported into the Hub
+* Risk Report files
+
+By default ```outputDirectory``` property will be ```${project.buildDir}/reports/blackduck/```, but you can specify your own ```outputDirectory``` property on a plugin task by adding it to the task configuration.
+
+For example if the ```build.gradle``` file has the ```createHubOutput``` task defined, then you would add the ```outputDirectory``` property to the ```createHubOutput``` task as shown below:
 ```
 createHubOutput {
     outputDirectory = "/any/directory/of/your/choosing"
