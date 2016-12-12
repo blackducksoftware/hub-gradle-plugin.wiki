@@ -139,3 +139,30 @@ And to just generate the flat list of dependencies:
 ```
 gradle createFlatDependencyList
 ```
+
+## Getting Dependencies for Specific Configurations
+
+**Please Note:** The ```IncludedConfigurations``` system property may be removed in the future and incorporated as a property that can be set on the Gradle Tasks of this plugin.
+
+There is a Java System Property that the plugin supports to define the Gradle configurations to resolve the dependencies.  In order to define the system property you need the following:
+
+1. A Gradle Wrapper script gradlew file
+2. Execute the gradlew file with a -DIncludedConfigurations="comma_separated_values"
+
+### Generating the 'gradlew' File
+   
+If there isn't a gradlew file in the same location as your build.gradle file then execute the gradle command:
+
+```
+gradle wrapper
+```
+
+This will create a ```gradlew``` file that can be executed.
+
+### Executing the 'gradlew' Script
+
+Once the ```gradlew``` script exists, use the gradlew script to execute the tasks for the build.  
+Add the -D Java property, ```IncludedConfigurations``` to the command line.  An example is shown below. 
+```
+./gradlew deployHubOutputAndCheckPolicies -DIncludedConfigurations="compile,test,runtime"
+```
